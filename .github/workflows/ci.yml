@@ -33,6 +33,7 @@ jobs:
           filters: |
             code:
               - '.github/workflows/ci.yml'
+              - '.github/actions/**'
               - '**/*.mbt.md'
               - 'examples/**'
               - 'moon.mod'
@@ -49,15 +50,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: hustcer/setup-moonbit@618b32d610fecdbe9069cefcc01b7bcdb03ede29 # v1.26
-        with:
-          version: latest
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Update package registry
-        shell: bash
-        run: moon update
+      - uses: ./.github/actions/setup-moonbit
 
       - name: Check formatting
         shell: bash
@@ -80,21 +73,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: hustcer/setup-moonbit@618b32d610fecdbe9069cefcc01b7bcdb03ede29 # v1.26
+      - uses: ./.github/actions/setup-moonbit
         with:
-          version: latest
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Update package registry
-        shell: bash
-        run: moon update
-
-      - name: Install legacy time zone names
-        shell: bash
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends tzdata-legacy
+          legacy-tzdata: true
 
       - name: Test all targets
         shell: bash
