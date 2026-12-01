@@ -40,6 +40,12 @@ jobs:
         shell: bash
         run: moon check --target all
 
+      - name: Install legacy time zone names
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends tzdata-legacy
+
       - name: Test
         shell: bash
         run: moon test --target all
