@@ -8,9 +8,11 @@ on:
   push:
     paths:
       - .github/workflows/copilot-setup-steps.yml
+      - .github/actions/setup-moonbit/action.yml
   pull_request:
     paths:
       - .github/workflows/copilot-setup-steps.yml
+      - .github/actions/setup-moonbit/action.yml
 
 jobs:
   # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.
@@ -30,10 +32,4 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: hustcer/setup-moonbit@618b32d610fecdbe9069cefcc01b7bcdb03ede29 # v1.26
-        with:
-          version: latest
-
-      - name: Update MoonBit dependencies
-        shell: bash
-        run: moon update
+      - uses: ./.github/actions/setup-moonbit

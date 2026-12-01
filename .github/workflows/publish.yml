@@ -18,15 +18,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: hustcer/setup-moonbit@618b32d610fecdbe9069cefcc01b7bcdb03ede29 # v1.26
+      - uses: ./.github/actions/setup-moonbit
         with:
-          version: latest
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Update package registry
-        shell: bash
-        run: moon update
+          legacy-tzdata: true
 
       - name: Verify tag matches module version
         shell: bash

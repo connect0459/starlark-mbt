@@ -1,0 +1,30 @@
+name: Set up MoonBit
+description: Install the MoonBit toolchain, refresh the package registry, and optionally install legacy time zone names
+
+inputs:
+  github-token:
+    description: Token used by setup-moonbit to download the toolchain without hitting rate limits
+    default: ${{ github.token }}
+  legacy-tzdata:
+    description: Install tzdata-legacy, which the native time zone tests need for aliases such as US/Eastern
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - uses: hustcer/setup-moonbit@618b32d610fecdbe9069cefcc01b7bcdb03ede29 # v1.26
+      with:
+        version: latest
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+
+    - name: Update package registry
+      shell: bash
+      run: moon update
+
+    - name: Install legacy time zone names
+      if: inputs.legacy-tzdata == 'true'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends tzdata-legacy
