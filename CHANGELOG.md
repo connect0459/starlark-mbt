@@ -27,6 +27,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-01
+
+### Fixed
+
+#### MoonBit toolchain compatibility
+
+- Apply `moon fmt` and the deprecation fixes of the current toolchain: `derive` clauses are written as `#derive(...)` attributes, and the deprecated `write_bytes` and `sys.exit` calls are replaced by `write_bytesview` and `env.exit`; the change is spelling only, so behavior and the public API are untouched (#438, #442, #443)
+- `examples/wasm_api`: move the `exports` lists of the deprecated `link` options to `#export_name` attributes and declare the package as a foreign library; the other link options stay, the exported names are unchanged, and the example is not part of the published module (#446)
+
+### Miscellaneous
+
+- **chore**: bump `moonbitlang/x` from 0.5.5 to 0.5.9, which raises the minimum version consumers resolve for this dependency (#443)
+- **docs**: require full URLs for issue references, state that changelog entries are written in the Release PR, and polish the documentation wording to natural American English (#436, #437, #444)
+- **chore**: specify `language_version` for pre-commit hooks and bump `markdownlint-cli2` to 0.24.2 (#434, #435, #441, #445)
+- **ci**: bump `softprops/action-gh-release` from 3.0.3 to 3.0.4 and `hustcer/setup-moonbit` from 1.25 to 1.26, install legacy time zone names for native tests, and refresh the apt index before installing them (#438, #439, #440, #443)
+- **note**: the sources are written for the current toolchain (`moon` 0.1.20261119), which CI installs as `latest`; older toolchains are not covered and may fail to build them
+
 ## [0.5.4] - 2026-10-23
 
 ### Fixed
@@ -528,7 +545,8 @@ Entry functions: `exec_file`, `eval_expr`, `eval_expr_with_opts`, `eval_parsed_e
 
 ---
 
-[Unreleased]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.4...HEAD>
+[Unreleased]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.5...HEAD>
+[0.5.5]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.4...v0.5.5>
 [0.5.4]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.3...v0.5.4>
 [0.5.3]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.2...v0.5.3>
 [0.5.2]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.1...v0.5.2>
