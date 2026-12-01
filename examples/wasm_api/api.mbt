@@ -184,9 +184,10 @@ fn parse_env_json(env_json : String) -> Result[@eval.Predeclared, String] {
 /// consumers should treat `Int` fields as strings (pass them through a
 /// BigInt-aware JSON parser) rather than relying on `JSON.parse`.
 ///
-/// This function is exported for the `wasm-gc` and `js` build targets via the
-/// `link` options in `moon.pkg`, making it callable from a JavaScript host
+/// This function is exported for the `wasm-gc` and `js` build targets via
+/// `#export_name`, making it callable from a JavaScript host
 /// through the WebAssembly JS API or an ES module import.
+#export_name("exec_script_with_env")
 pub fn exec_script_with_env(src : String, env_json : String) -> String {
   let predeclared = match parse_env_json(env_json) {
     Err(msg) => return "{\"error\":\{encode_str(msg)}}"
@@ -211,9 +212,10 @@ pub fn exec_script_with_env(src : String, env_json : String) -> String {
 ///
 /// **BigInt precision**: see `exec_script_with_env` for caveats on large integers.
 ///
-/// This function is exported for the `wasm-gc` and `js` build targets via the
-/// `link` options in `moon.pkg`, making it callable from a JavaScript host
+/// This function is exported for the `wasm-gc` and `js` build targets via
+/// `#export_name`, making it callable from a JavaScript host
 /// through the WebAssembly JS API or an ES module import.
+#export_name("exec_script_with_options")
 pub fn exec_script_with_options(src : String, options_json : String) -> String {
   let opts = match parse_options_json(options_json) {
     Err(msg) => return "{\"error\":\{encode_str(msg)}}"
@@ -229,9 +231,10 @@ pub fn exec_script_with_options(src : String, options_json : String) -> String {
 /// bindings. See that function for the full output format, BigInt precision
 /// notes, and predeclared-vs-global semantics.
 ///
-/// This function is exported for the `wasm-gc` and `js` build targets via the
-/// `link` options in `moon.pkg`, making it callable from a JavaScript host
+/// This function is exported for the `wasm-gc` and `js` build targets via
+/// `#export_name`, making it callable from a JavaScript host
 /// through the WebAssembly JS API or an ES module import.
+#export_name("exec_script")
 pub fn exec_script(src : String) -> String {
   exec_script_with_env(src, "{}")
 }

@@ -9,23 +9,11 @@ import {
   "moonbitlang/core/double",
 } for "wbtest"
 
+pkgtype(kind: "foreign_library")
+
 options(
   link: {
-    "wasm-gc": {
-      "exports": [
-        "exec_script",
-        "exec_script_with_env",
-        "exec_script_with_options",
-      ],
-      "use-js-builtin-string": true,
-    },
-    "js": {
-      "exports": [
-        "exec_script",
-        "exec_script_with_env",
-        "exec_script_with_options",
-      ],
-      "format": "esm",
-    },
+    "wasm-gc": { "use-js-builtin-string": true },
+    "js": { "format": "esm" },
   },
 )
