@@ -4,7 +4,7 @@ description: APM project for starlark-mbt
 author: connect0459
 dependencies:
   apm:
-  - moonbitlang/skills#8b9f1bad14bc62560dbe3537855379e561a4e066
+  - moonbitlang/skills#cc5435cb236fb92b144ccd46773adfe5502a42c6
   mcp: []
 includes: auto
 scripts: {}
