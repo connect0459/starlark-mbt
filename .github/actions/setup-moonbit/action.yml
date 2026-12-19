@@ -12,7 +12,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: hustcer/setup-moonbit@618b32d610fecdbe9069cefcc01b7bcdb03ede29 # v1.26
+    - uses: hustcer/setup-moonbit@31d563abde3bedd3ea78c9c53d4c02fa76e71178 # v1.27
       with:
         version: latest
       env:
