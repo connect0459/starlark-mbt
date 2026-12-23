@@ -13,16 +13,16 @@ let default_max_recursion_depth : Int32 = 100
 /// `{...}` set literal and `{x for x in ...}` set comprehension syntax (mbt
 /// extensions not in the spec). The `set()` built-in is part of the Starlark
 /// spec and is always available regardless of this flag.
-pub struct Options {
-  priv allow_set : Bool
-  priv allow_recursion : Bool
-  priv allow_lambda : Bool
-  priv allow_while : Bool
-  priv allow_bytes : Bool
-  priv allow_float : Bool
-  priv allow_global_reassign : Bool
-  priv allow_top_level_control : Bool
-  priv load_binds_globally : Bool
+struct Options {
+  allow_set : Bool
+  allow_recursion : Bool
+  allow_lambda : Bool
+  allow_while : Bool
+  allow_bytes : Bool
+  allow_float : Bool
+  allow_global_reassign : Bool
+  allow_top_level_control : Bool
+  load_binds_globally : Bool
 }
 
 ///|
@@ -324,8 +324,8 @@ pub fn Options::with_allow_top_level_control(
 /// The set of predeclared built-in bindings shared across all modules.
 /// `Universe::standard()` provides the default Starlark built-ins; embedders
 /// may extend it with `set()`.
-pub struct Universe {
-  priv bindings : Map[String, @value.Value]
+struct Universe {
+  bindings : Map[String, @value.Value]
 }
 
 ///|
@@ -463,8 +463,8 @@ pub fn Universe::delete(self : Universe, name : String) -> Bool {
 ///|
 /// Per-execution extra bindings injected before user globals. Visible to
 /// both the resolver and evaluator but not exported in the resulting Module.
-pub struct Predeclared {
-  priv bindings : Map[String, @value.Value]
+struct Predeclared {
+  bindings : Map[String, @value.Value]
 }
 
 ///|
@@ -589,18 +589,18 @@ pub fn Predeclared::delete(self : Predeclared, name : String) -> Bool {
 /// Execution context for a single Starlark evaluation. Carries the print
 /// and load callbacks, call stack, recursion limit, step budget, and
 /// cancellation state. A `Thread` is not safe for concurrent use.
-pub struct Thread {
-  priv name : String
-  priv mut print_fn : (Thread, Bytes) -> Unit
-  priv mut load_fn : ((Thread, String) -> Result[Module, @errors.EvalError])?
-  priv call_stack : Array[@errors.CallFrame]
-  priv debug_stack : Array[ActiveCallFrame]
-  priv max_recursion_depth : Int32
-  priv mut max_steps : Int32?
-  priv mut steps : Int32
-  priv mut cancel_reason : String?
-  priv mut on_max_steps : ((Thread) -> Unit)?
-  priv locals : Map[String, @value.Value]
+struct Thread {
+  name : String
+  mut print_fn : (Thread, Bytes) -> Unit
+  mut load_fn : ((Thread, String) -> Result[Module, @errors.EvalError])?
+  call_stack : Array[@errors.CallFrame]
+  debug_stack : Array[ActiveCallFrame]
+  max_recursion_depth : Int32
+  mut max_steps : Int32?
+  mut steps : Int32
+  mut cancel_reason : String?
+  mut on_max_steps : ((Thread) -> Unit)?
+  locals : Map[String, @value.Value]
 }
 
 ///|
@@ -904,10 +904,10 @@ pub fn Thread::max_steps(self : Thread) -> Int32? {
 ///|
 /// The result of executing a Starlark file: a frozen mapping of global names
 /// to their values, plus any injected predeclared bindings.
-pub struct Module {
-  priv globals : @value.StarlarkDict
-  priv mut frozen : Bool
-  priv predeclared : Map[String, @value.Value]
+struct Module {
+  globals : @value.StarlarkDict
+  mut frozen : Bool
+  predeclared : Map[String, @value.Value]
 }
 
 ///|

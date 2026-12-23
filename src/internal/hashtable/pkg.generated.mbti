@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "connect0459/starlark/internal/hashtable"
 
 // Values
@@ -6,9 +6,7 @@ package "connect0459/starlark/internal/hashtable"
 // Errors
 
 // Types and methods
-pub struct Hashtable[K, V] {
-  // private fields
-}
+type Hashtable[K, V]
 pub fn[K, V] Hashtable::check_mutable(Self[K, V], String) -> Result[Unit, String]
 pub fn[K, V] Hashtable::clear(Self[K, V]) -> Result[Unit, String]
 pub fn[K, V] Hashtable::contains(Self[K, V], K) -> Result[Bool, String]

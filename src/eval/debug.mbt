@@ -12,10 +12,10 @@ priv struct ActiveCallFrame {
 ///|
 /// A snapshot of a single Starlark call frame for debugger inspection.
 /// Obtained via `Thread::debug_frame(depth)`.
-pub struct DebugFrame {
-  priv callable_val : @value.Value
-  priv all_local_names : Array[String]
-  priv locals_map : Map[String, @value.Value]
+struct DebugFrame {
+  callable_val : @value.Value
+  all_local_names : Array[String]
+  locals_map : Map[String, @value.Value]
 }
 
 ///|

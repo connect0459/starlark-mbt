@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "connect0459/starlark/errors"
 
 // Values
@@ -6,32 +6,24 @@ package "connect0459/starlark/errors"
 // Errors
 
 // Types and methods
-pub struct Binding {
-  // private fields
-}
+type Binding
 pub fn Binding::name(Self) -> String
 pub fn Binding::new(String, Position) -> Self
 pub fn Binding::pos(Self) -> Position
 
-pub struct CallFrame {
-  // private fields
-}
+type CallFrame
 pub fn CallFrame::name(Self) -> String
 pub fn CallFrame::new(String, Position) -> Self
 pub fn CallFrame::pos(Self) -> Position
 
-pub struct CallStack {
-  // private fields
-}
+type CallStack
 pub fn CallStack::at(Self, Int32) -> CallFrame?
 pub fn CallStack::length(Self) -> Int32
 pub fn CallStack::new(Array[CallFrame]) -> Self
 pub fn CallStack::pop(Self) -> CallFrame?
 pub fn CallStack::to_string(Self) -> String
 
-pub struct EvalError {
-  // private fields
-}
+type EvalError
 pub fn EvalError::backtrace(Self) -> String
 pub fn EvalError::call_stack(Self) -> CallStack
 pub fn EvalError::cause(Self) -> Self?
@@ -41,9 +33,7 @@ pub fn EvalError::to_string(Self) -> String
 pub fn EvalError::with_cause(String, CallStack, Self) -> Self
 pub fn EvalError::with_stack(String, CallStack) -> Self
 
-pub struct Position {
-  // private fields
-}
+type Position
 pub fn Position::col(Self) -> Int32
 pub fn Position::filename(Self) -> String
 pub fn Position::is_before(Self, Self) -> Bool
@@ -52,17 +42,13 @@ pub fn Position::line(Self) -> Int32
 pub fn Position::new(String, Int32, Int32) -> Self
 pub fn Position::to_string(Self) -> String
 
-pub struct ResolveError {
-  // private fields
-}
+type ResolveError
 pub fn ResolveError::msg(Self) -> String
 pub fn ResolveError::new(Position, String) -> Self
 pub fn ResolveError::pos(Self) -> Position
 pub fn ResolveError::to_string(Self) -> String
 
-pub struct SyntaxError {
-  // private fields
-}
+type SyntaxError
 pub fn SyntaxError::kind(Self) -> SyntaxErrorKind
 pub fn SyntaxError::msg(Self) -> String
 pub fn SyntaxError::new(Position, String) -> Self

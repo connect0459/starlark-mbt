@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "connect0459/starlark/internal/repl"
 
 import {
@@ -45,9 +45,7 @@ pub fn ReplOutput::output(Self, &Logger) -> Unit
 pub fn ReplOutput::to_string(Self) -> String
 pub impl Show for ReplOutput
 
-pub struct ReplState {
-  // private fields
-}
+type ReplState
 pub fn ReplState::discard(Self) -> Unit
 pub fn ReplState::feed(Self, String) -> FeedResult
 pub fn ReplState::new() -> Self

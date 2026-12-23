@@ -6,10 +6,10 @@
 /// A parsed and resolved Starlark source file. Execute via `init`; parsing and
 /// resolution costs are paid once. A `Program` may be `init`'d multiple times
 /// with different `predeclared` dictionaries.
-pub struct Program {
-  priv filename : String
-  priv opts : Options
-  priv compiled : @compile.CompiledProgram
+struct Program {
+  filename : String
+  opts : Options
+  compiled : @compile.CompiledProgram
 }
 
 ///|

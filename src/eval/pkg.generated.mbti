@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "connect0459/starlark/eval"
 
 import {
@@ -45,18 +45,14 @@ pub fn unary(String, @value.Value) -> Result[@value.Value, @errors.EvalError]
 // Errors
 
 // Types and methods
-pub struct DebugFrame {
-  // private fields
-}
+type DebugFrame
 pub fn DebugFrame::callable(Self) -> @value.Value
 pub fn DebugFrame::frame_local(Self, Int32) -> (@errors.Binding, @value.Value?)
 pub fn DebugFrame::local_by_name(Self, String) -> @value.Value?
 pub fn DebugFrame::num_locals(Self) -> Int32
 pub fn DebugFrame::position(Self) -> @errors.Position
 
-pub struct Module {
-  // private fields
-}
+type Module
 pub fn Module::freeze(Self) -> Unit
 pub fn Module::freeze_checked(Self) -> Result[Unit, String]
 pub fn Module::from_map(Map[String, @value.Value]) -> Self
@@ -68,9 +64,7 @@ pub fn Module::new() -> Self
 pub fn Module::predeclared_count(Self) -> Int32
 pub fn Module::predeclared_names(Self) -> Array[String]
 
-pub struct Options {
-  // private fields
-}
+type Options
 pub fn Options::allow_bytes(Self) -> Bool
 pub fn Options::allow_float(Self) -> Bool
 pub fn Options::allow_global_reassign(Self) -> Bool
@@ -91,9 +85,7 @@ pub fn Options::with_allow_top_level_control(Self, Bool) -> Self
 pub fn Options::with_allow_while(Self, Bool) -> Self
 pub fn Options::with_load_binds_globally(Self, Bool) -> Self
 
-pub struct Predeclared {
-  // private fields
-}
+type Predeclared
 pub fn Predeclared::delete(Self, String) -> Bool
 pub fn Predeclared::each(Self, (String, @value.Value) -> Unit) -> Unit
 pub fn Predeclared::from_map(Map[String, @value.Value]) -> Self
@@ -104,9 +96,7 @@ pub fn Predeclared::new() -> Self
 pub fn Predeclared::set(Self, String, @value.Value) -> Unit
 pub fn Predeclared::values(Self) -> Array[@value.Value]
 
-pub struct Program {
-  // private fields
-}
+type Program
 pub fn Program::filename(Self) -> String
 pub fn Program::init(Self, Thread, Predeclared) -> Result[Module, @errors.EvalError]
 pub fn Program::load(Self, Int32) -> (String, @errors.Position)
@@ -114,9 +104,7 @@ pub fn Program::num_loads(Self) -> Int32
 pub fn Program::options(Self) -> Options
 pub fn Program::write(Self) -> Bytes
 
-pub struct Thread {
-  // private fields
-}
+type Thread
 pub fn Thread::call_frame(Self, Int32) -> @errors.CallFrame?
 pub fn Thread::call_stack(Self) -> @errors.CallStack
 pub fn Thread::call_stack_depth(Self) -> Int32
@@ -139,9 +127,7 @@ pub fn Thread::with_loader(String, (Self, String) -> Result[Module, @errors.Eval
 pub fn Thread::with_print(String, (Self, Bytes) -> Unit) -> Self
 pub fn Thread::with_step_budget(String, Int32) -> Self
 
-pub struct Universe {
-  // private fields
-}
+type Universe
 pub fn Universe::delete(Self, String) -> Bool
 pub fn Universe::each(Self, (String, @value.Value) -> Unit) -> Unit
 pub fn Universe::from_map(Map[String, @value.Value]) -> Self

@@ -27,9 +27,9 @@ pub extend FeedResult with Show::{to_string, output}
 /// Accumulates input lines across continuation prompts and decides when a REPL
 /// chunk is complete. Pure and IO-free, so the continuation logic is testable
 /// on every backend independently of the stdin FFI.
-pub struct ReplState {
-  priv lines : Array[String]
-  priv mut in_suite : Bool
+struct ReplState {
+  lines : Array[String]
+  mut in_suite : Bool
 }
 
 ///|
