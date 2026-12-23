@@ -1,6 +1,6 @@
 import {
   "moonbitlang/x/fs",
-  "moonbitlang/x/path",
+  "moonbitlang/core/path",
   "connect0459/starlark/errors",
   "connect0459/starlark/eval",
   "connect0459/starlark/value",
