@@ -13,7 +13,7 @@ keywords = [ "starlark", "interpreter" ]
 description = "The Starlark configuration language, implemented in MoonBit"
 
 import {
-  "moonbitlang/x@0.5.9",
+  "moonbitlang/x@0.5.10",
 }
 
 source = "src"
