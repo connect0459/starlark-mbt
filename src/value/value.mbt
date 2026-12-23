@@ -9,9 +9,9 @@
 /// (print, repr, write). Output sinks must read `bytes`, not `raw`, so that
 /// invalid-UTF-8 strings round-trip faithfully instead of being replaced with
 /// U+FFFD. See also `StarlarkString::from_bytes`.
-pub struct StarlarkString {
-  priv raw : String
-  priv bytes : Bytes
+struct StarlarkString {
+  raw : String
+  bytes : Bytes
 }
 
 ///|
@@ -99,10 +99,10 @@ pub fn StarlarkString::raw(self : StarlarkString) -> String {
 ///|
 /// A mutable, ordered sequence of Starlark values. Mutation is rejected when
 /// the list is frozen or has active iterators.
-pub struct StarlarkList {
-  priv mut items : Array[Value]
-  priv mut frozen : Bool
-  priv mut itercount : Int32
+struct StarlarkList {
+  mut items : Array[Value]
+  mut frozen : Bool
+  mut itercount : Int32
 }
 
 ///|
@@ -433,10 +433,10 @@ pub fn StarlarkList::reverse(self : StarlarkList) -> Result[Unit, String] {
 ///|
 /// A lazy, immutable arithmetic sequence returned by `range()`. Not a list;
 /// supports membership testing and indexing without materialising all elements.
-pub struct StarlarkRange {
-  priv start : Int64
-  priv stop : Int64
-  priv step : Int64
+struct StarlarkRange {
+  start : Int64
+  stop : Int64
+  step : Int64
 }
 
 ///|
@@ -540,24 +540,24 @@ pub fn StarlarkRange::contains(self : StarlarkRange, n : Int64) -> Bool {
 /// A Starlark user-defined function, carrying its name, source position, default
 /// values, and — for compiled functions — the bytecode `Funcode`, captured free
 /// variable cells, and a reference to the module it was defined in.
-pub struct StarlarkFunction {
-  priv name : String
-  priv defaults : Array[Value?]
-  priv pos : @errors.Position
+struct StarlarkFunction {
+  name : String
+  defaults : Array[Value?]
+  pos : @errors.Position
   // Compiled code for the bytecode VM. `Some` for every function produced by
   // executing Starlark (`from_compiled`); `None` only for the minimal,
   // non-runnable function value the tests build via `new`.
-  priv funcode : @compile.Funcode?
+  funcode : @compile.Funcode?
   // Captured cells for a compiled closure, one per `funcode.freevars` entry.
   // Empty for a function that closes over nothing.
-  priv vm_freevars : Array[Cell]
+  vm_freevars : Array[Cell]
   // The compiled module this function belongs to: its program and its live
   // module-global slots. A compiled function resolves its constants, globals,
   // nested functions, and predeclared names against this module — never the
   // caller's — matching starlark-go (`fn.module`). `None`/empty for AST
   // functions.
-  priv module_prog : @compile.CompiledProgram?
-  priv module_slots : Array[Value?]
+  module_prog : @compile.CompiledProgram?
+  module_slots : Array[Value?]
 }
 
 ///|
@@ -878,12 +878,9 @@ pub fn StarlarkFunction::free_var(
 /// capabilities: a dispatcher for invoking arbitrary Starlark callables (needed
 /// when a builtin must call back into the interpreter), and a thread-local key
 /// lookup for embedder-supplied per-call overrides (e.g. a test-injected clock).
-pub struct BuiltinCallCtx {
-  priv call : (Value, Array[Value], Array[(String, Value)]) -> Result[
-    Value,
-    String,
-  ]
-  priv get_local_fn : (String) -> Value?
+struct BuiltinCallCtx {
+  call : (Value, Array[Value], Array[(String, Value)]) -> Result[Value, String]
+  get_local_fn : (String) -> Value?
 }
 
 ///|
@@ -944,13 +941,13 @@ pub fn BuiltinCallCtx::invoke(
 /// A built-in function value. Carries a `name` for display, an optional inline
 /// `body` closure (absent for dispatch-only builtins resolved by name at call
 /// time), and an optional `recv` for bound-method builtins.
-pub struct StarlarkBuiltinFunc {
-  priv name : String
-  priv body : ((BuiltinCallCtx, Array[Value], Array[(String, Value)]) -> Result[
+struct StarlarkBuiltinFunc {
+  name : String
+  body : ((BuiltinCallCtx, Array[Value], Array[(String, Value)]) -> Result[
     Value,
     String,
   ])?
-  priv recv : Value?
+  recv : Value?
 }
 
 ///|
@@ -1038,10 +1035,10 @@ let bound_method_id_counter : Ref[Int32] = { val: 0, }
 /// unique `id` at construction time so that identity comparison and hashing
 /// treat two separately created bound methods as distinct, even when they wrap
 /// the same receiver and method name.
-pub struct StarlarkBoundMethod {
-  priv recv : Value
-  priv method_name : String
-  priv id : Int32
+struct StarlarkBoundMethod {
+  recv : Value
+  method_name : String
+  id : Int32
 }
 
 ///|
@@ -1084,9 +1081,9 @@ pub fn StarlarkBoundMethod::method_name(self : StarlarkBoundMethod) -> String {
 /// A Starlark module value produced by executing a `.star` file. Carries the
 /// module's name (typically its filename or import path) and the map of
 /// module-level bindings that are visible to importers.
-pub struct StarlarkModule {
-  priv name : String
-  priv attrs : Map[String, Value]
+struct StarlarkModule {
+  name : String
+  attrs : Map[String, Value]
 }
 
 ///|
@@ -1139,9 +1136,9 @@ pub fn StarlarkModule::attr_names(self : StarlarkModule) -> Array[String] {
 /// `string.elems()` and `string.elem_ords()`. When `ords` is `true` the
 /// iterator yields integer byte values; when `false` it yields single-byte
 /// `StarlarkString` values. This mirrors starlark-go's `stringElems` type.
-pub struct StarlarkStringElems {
-  priv s : StarlarkString
-  priv ords : Bool
+struct StarlarkStringElems {
+  s : StarlarkString
+  ords : Bool
 }
 
 ///|
@@ -1186,9 +1183,9 @@ pub fn StarlarkStringElems::is_ords(self : StarlarkStringElems) -> Bool {
 /// the iterator yields integer codepoint values; when `false` it yields
 /// single-codepoint `StarlarkString` values. This mirrors starlark-go's
 /// `stringCodepoints` type.
-pub struct StarlarkStringCodepoints {
-  priv s : StarlarkString
-  priv ords : Bool
+struct StarlarkStringCodepoints {
+  s : StarlarkString
+  ords : Bool
 }
 
 ///|
@@ -1233,8 +1230,8 @@ pub fn StarlarkStringCodepoints::is_ords(
 /// A lazy byte-element iterator over a `Bytes` value. Returned by
 /// `bytes.elems()`. Each iteration step yields the integer value of the next
 /// byte. This mirrors starlark-go's `bytesIterable` type.
-pub struct StarlarkBytesElems {
-  priv b : Bytes
+struct StarlarkBytesElems {
+  b : Bytes
 }
 
 ///|

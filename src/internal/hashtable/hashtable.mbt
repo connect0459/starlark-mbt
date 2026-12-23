@@ -40,20 +40,20 @@ priv struct HEntry[K, V] {
 /// Uses open-addressing per slot and a doubly-linked list to preserve
 /// insertion order. Deleted entries are recycled through a free list.
 /// Mutation is rejected when the table is frozen or has active iterators.
-pub struct Hashtable[K, V] {
-  priv mut slots : Array[Int32]
-  priv mut entries : Array[HEntry[K, V]]
-  priv mut free_head : Int32
-  priv mut head : Int32
-  priv mut tail : Int32
-  priv mut live_count : Int32
-  priv mut itercount : Int32
-  priv mut frozen : Bool
-  priv mut ever_inserted : Bool
-  priv hash_fn : (K) -> Result[UInt32, String]
-  priv eq_fn : (K, K) -> Result[Bool, String]
-  priv zero_key : K
-  priv zero_val : V
+struct Hashtable[K, V] {
+  mut slots : Array[Int32]
+  mut entries : Array[HEntry[K, V]]
+  mut free_head : Int32
+  mut head : Int32
+  mut tail : Int32
+  mut live_count : Int32
+  mut itercount : Int32
+  mut frozen : Bool
+  mut ever_inserted : Bool
+  hash_fn : (K) -> Result[UInt32, String]
+  eq_fn : (K, K) -> Result[Bool, String]
+  zero_key : K
+  zero_val : V
 }
 
 ///|

@@ -11,9 +11,9 @@ priv struct IterCursor {
 /// A forward-only cursor over a Starlark sequence or mapping.
 /// Call `next()` to advance; call `done()` when iteration is finished,
 /// even on early exit, to release any frozen-state hold on the container.
-pub struct StarlarkIterator {
-  priv next_fn : () -> Value?
-  priv done_fn : () -> Unit
+struct StarlarkIterator {
+  next_fn : () -> Value?
+  done_fn : () -> Unit
 }
 
 ///|

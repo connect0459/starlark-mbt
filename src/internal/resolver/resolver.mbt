@@ -34,10 +34,10 @@ pub(all) enum Scope {
 
 ///|
 /// A name binding: the identifier, its source position, and its resolved scope.
-pub struct Binding {
-  priv name : String
-  priv pos : @errors.Position
-  priv scope : Scope
+struct Binding {
+  name : String
+  pos : @errors.Position
+  scope : Scope
 }
 
 ///|
@@ -79,16 +79,16 @@ pub fn Binding::scope(self : Binding) -> Scope {
 ///|
 /// Feature flags controlling which Starlark dialect extensions are accepted
 /// during name resolution. All flags default to `true` (extensions enabled).
-pub struct ResolveOptions {
-  priv allow_set : Bool
-  priv allow_recursion : Bool
-  priv allow_lambda : Bool
-  priv allow_while : Bool
-  priv allow_bytes : Bool
-  priv allow_float : Bool
-  priv allow_global_reassign : Bool
-  priv allow_top_level_control : Bool
-  priv load_binds_globally : Bool
+struct ResolveOptions {
+  allow_set : Bool
+  allow_recursion : Bool
+  allow_lambda : Bool
+  allow_while : Bool
+  allow_bytes : Bool
+  allow_float : Bool
+  allow_global_reassign : Bool
+  allow_top_level_control : Bool
+  load_binds_globally : Bool
 }
 
 ///|
@@ -318,10 +318,10 @@ pub fn ResolveOptions::with_load_binds_globally(
 ///|
 /// The output of name resolution: global bindings, file-local bindings, and
 /// any resolution errors.
-pub struct ResolvedFile {
-  priv globals : Array[Binding]
-  priv locals : Array[Binding]
-  priv errors : Array[@errors.ResolveError]
+struct ResolvedFile {
+  globals : Array[Binding]
+  locals : Array[Binding]
+  errors : Array[@errors.ResolveError]
 }
 
 ///|

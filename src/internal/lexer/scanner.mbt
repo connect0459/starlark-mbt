@@ -27,9 +27,9 @@ let ascii_digit_zero : Int32 = 0x30
 
 ///|
 /// A token produced by the scanner, paired with its source position.
-pub struct ScannedToken {
-  priv tok : Token
-  priv pos : @errors.Position
+struct ScannedToken {
+  tok : Token
+  pos : @errors.Position
 }
 
 ///|
@@ -59,16 +59,16 @@ pub fn ScannedToken::pos(self : ScannedToken) -> @errors.Position {
 ///|
 /// A UTF-8 source scanner that converts Starlark source text into a sequence
 /// of `ScannedToken` values, tracking indentation and bracket depth.
-pub struct Scanner {
-  priv src : Bytes
-  priv filename : String
-  priv mut off : Int32
-  priv mut line : Int32
-  priv mut col : Int32
-  priv mut depth : Int32
-  priv mut indent_stack : Array[Int32]
-  priv mut dents : Int32
-  priv mut line_start : Bool
+struct Scanner {
+  src : Bytes
+  filename : String
+  mut off : Int32
+  mut line : Int32
+  mut col : Int32
+  mut depth : Int32
+  mut indent_stack : Array[Int32]
+  mut dents : Int32
+  mut line_start : Bool
 }
 
 ///|

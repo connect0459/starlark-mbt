@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "connect0459/starlark/value"
 
 import {
@@ -47,23 +47,17 @@ pub fn starlark_equals_depth(Value, Value, Int32) -> Result[Bool, String]
 // Errors
 
 // Types and methods
-pub struct BuiltinCallCtx {
-  // private fields
-}
+type BuiltinCallCtx
 pub fn BuiltinCallCtx::get_local(Self, String) -> Value?
 pub fn BuiltinCallCtx::invoke(Self, Value, Array[Value], Array[(String, Value)]) -> Result[Value, String]
 pub fn BuiltinCallCtx::new((Value, Array[Value], Array[(String, Value)]) -> Result[Value, String], get_local? : (String) -> Value?) -> Self
 
-pub struct Cell {
-  // private fields
-}
+type Cell
 pub fn Cell::get(Self) -> Value?
 pub fn Cell::new() -> Self
 pub fn Cell::set(Self, Value) -> Unit
 
-pub struct CustomValue {
-  // private fields
-}
+type CustomValue
 pub fn CustomValue::do_call(Self, Array[Value], Array[(String, Value)]) -> Result[Value, String]?
 pub fn CustomValue::do_freeze(Self) -> Unit
 pub fn CustomValue::do_set_index(Self, Int32, Value) -> Result[Unit, String]?
@@ -110,31 +104,23 @@ pub fn CustomValue::with_set_key(Self, (Value, Value) -> Result[Unit, String]) -
 pub fn CustomValue::with_slice(Self, (Int32, Int32, Int32) -> Result[Value, String]) -> Self
 pub fn CustomValue::with_unary(Self, (String) -> Result[Value, String]?) -> Self
 
-pub struct StarlarkBoundMethod {
-  // private fields
-}
+type StarlarkBoundMethod
 pub fn StarlarkBoundMethod::method_name(Self) -> String
 pub fn StarlarkBoundMethod::new(Value, String) -> Self
 pub fn StarlarkBoundMethod::recv(Self) -> Value
 
-pub struct StarlarkBuiltinFunc {
-  // private fields
-}
+type StarlarkBuiltinFunc
 pub fn StarlarkBuiltinFunc::bind_receiver(Self, Value) -> Self
 pub fn StarlarkBuiltinFunc::call_body(Self, BuiltinCallCtx, Array[Value], Array[(String, Value)]) -> Result[Value, String]?
 pub fn StarlarkBuiltinFunc::dispatch(String) -> Self
 pub fn StarlarkBuiltinFunc::name(Self) -> String
 pub fn StarlarkBuiltinFunc::receiver(Self) -> Value?
 
-pub struct StarlarkBytesElems {
-  // private fields
-}
+type StarlarkBytesElems
 pub fn StarlarkBytesElems::new(Bytes) -> Self
 pub fn StarlarkBytesElems::raw_bytes(Self) -> Bytes
 
-pub struct StarlarkDict {
-  // private fields
-}
+type StarlarkDict
 pub fn StarlarkDict::check_mutable(Self, String) -> Result[Unit, String]
 pub fn StarlarkDict::clear(Self) -> Result[Unit, String]
 pub fn StarlarkDict::contains(Self, Value) -> Result[Bool, String]
@@ -152,9 +138,7 @@ pub fn StarlarkDict::pop_entry(Self, Value) -> Result[Value?, String]
 pub fn StarlarkDict::popitem(Self) -> Result[(Value, Value)?, String]
 pub fn StarlarkDict::set(Self, Value, Value) -> Result[Unit, String]
 
-pub struct StarlarkFunction {
-  // private fields
-}
+type StarlarkFunction
 pub fn StarlarkFunction::compiled_freevars(Self) -> Array[Cell]
 pub fn StarlarkFunction::compiled_funcode(Self) -> @compile.Funcode?
 pub fn StarlarkFunction::compiled_module_prog(Self) -> @compile.CompiledProgram?
@@ -176,16 +160,12 @@ pub fn StarlarkFunction::param(Self, Int32) -> (String, @errors.Position)
 pub fn StarlarkFunction::param_default(Self, Int32) -> Value?
 pub fn StarlarkFunction::position(Self) -> @errors.Position
 
-pub struct StarlarkIterator {
-  // private fields
-}
+type StarlarkIterator
 pub fn StarlarkIterator::collect(Self) -> Array[Value]
 pub fn StarlarkIterator::done(Self) -> Unit
 pub fn StarlarkIterator::next(Self) -> Value?
 
-pub struct StarlarkList {
-  // private fields
-}
+type StarlarkList
 #alias("_[_]")
 pub fn StarlarkList::at(Self, Int32) -> Value
 pub fn StarlarkList::check_mutable(Self, String) -> Result[Unit, String]
@@ -208,17 +188,13 @@ pub fn StarlarkList::reverse(Self) -> Result[Unit, String]
 pub fn StarlarkList::set(Self, Int32, Value) -> Result[Unit, String]
 pub fn StarlarkList::sort_by(Self, (Value, Value) -> Int32) -> Result[Unit, String]
 
-pub struct StarlarkModule {
-  // private fields
-}
+type StarlarkModule
 pub fn StarlarkModule::attr_names(Self) -> Array[String]
 pub fn StarlarkModule::get(Self, String) -> Value?
 pub fn StarlarkModule::name(Self) -> String
 pub fn StarlarkModule::new(String, Map[String, Value]) -> Self
 
-pub struct StarlarkRange {
-  // private fields
-}
+type StarlarkRange
 pub fn StarlarkRange::contains(Self, Int64) -> Bool
 pub fn StarlarkRange::index_at(Self, Int64) -> Int64
 pub fn StarlarkRange::length(Self) -> Int64
@@ -227,9 +203,7 @@ pub fn StarlarkRange::start(Self) -> Int64
 pub fn StarlarkRange::step(Self) -> Int64
 pub fn StarlarkRange::stop(Self) -> Int64
 
-pub struct StarlarkSet {
-  // private fields
-}
+type StarlarkSet
 pub fn StarlarkSet::add(Self, Value) -> Result[Unit, String]
 pub fn StarlarkSet::clear(Self) -> Result[Unit, String]
 pub fn StarlarkSet::contains(Self, Value) -> Result[Bool, String]
@@ -242,9 +216,7 @@ pub fn StarlarkSet::new() -> Self
 pub fn StarlarkSet::pop_first(Self) -> Result[Value?, String]
 pub fn StarlarkSet::remove(Self, Value) -> Result[Bool, String]
 
-pub struct StarlarkString {
-  // private fields
-}
+type StarlarkString
 pub fn StarlarkString::byte_at(Self, Int32) -> Byte
 pub fn StarlarkString::byte_len(Self) -> Int32
 pub fn StarlarkString::equals(Self, Self) -> Bool
@@ -253,23 +225,17 @@ pub fn StarlarkString::new(String) -> Self
 pub fn StarlarkString::raw(Self) -> String
 pub fn StarlarkString::to_bytes(Self) -> Bytes
 
-pub struct StarlarkStringCodepoints {
-  // private fields
-}
+type StarlarkStringCodepoints
 pub fn StarlarkStringCodepoints::is_ords(Self) -> Bool
 pub fn StarlarkStringCodepoints::new(StarlarkString, Bool) -> Self
 pub fn StarlarkStringCodepoints::source_string(Self) -> StarlarkString
 
-pub struct StarlarkStringElems {
-  // private fields
-}
+type StarlarkStringElems
 pub fn StarlarkStringElems::is_ords(Self) -> Bool
 pub fn StarlarkStringElems::new(StarlarkString, Bool) -> Self
 pub fn StarlarkStringElems::source_string(Self) -> StarlarkString
 
-pub struct StringDict {
-  // private fields
-}
+type StringDict
 pub fn StringDict::delete(Self, String) -> Bool
 pub fn StringDict::each(Self, (String, Value) -> Unit) -> Unit
 pub fn StringDict::freeze(Self) -> Unit

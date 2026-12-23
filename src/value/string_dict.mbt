@@ -1,8 +1,8 @@
 ///|
 /// A string-keyed dict of `Value`s; used by the embedding API to pass named
 /// globals to `eval_expr` and to inspect module exports.
-pub struct StringDict {
-  priv data : Map[String, Value]
+struct StringDict {
+  data : Map[String, Value]
 }
 
 ///|

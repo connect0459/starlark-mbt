@@ -1,10 +1,10 @@
 ///|
 /// A source location using 1-based line and column numbers, matching
 /// starlark-go's `syntax.Position` convention. Line 0 means unknown.
-pub struct Position {
-  priv filename : String
-  priv line : Int32
-  priv col : Int32
+struct Position {
+  filename : String
+  line : Int32
+  col : Int32
 }
 
 ///|
@@ -89,10 +89,10 @@ pub fn Position::is_before(self : Position, other : Position) -> Bool {
 
 ///|
 /// A parse-time error with a source position and a human-readable message.
-pub struct SyntaxError {
-  priv pos : Position
-  priv msg : String
-  priv kind : SyntaxErrorKind
+struct SyntaxError {
+  pos : Position
+  msg : String
+  kind : SyntaxErrorKind
 }
 
 ///|
@@ -175,9 +175,9 @@ pub fn SyntaxError::to_string(self : SyntaxError) -> String {
 
 ///|
 /// A name-resolution error with a source position and a human-readable message.
-pub struct ResolveError {
-  priv pos : Position
-  priv msg : String
+struct ResolveError {
+  pos : Position
+  msg : String
 }
 
 ///|
@@ -220,9 +220,9 @@ pub fn ResolveError::to_string(self : ResolveError) -> String {
 ///|
 /// A local variable name together with its definition position; used by the
 /// debugger API.
-pub struct Binding {
-  priv name : String
-  priv pos : Position
+struct Binding {
+  name : String
+  pos : Position
 }
 
 ///|
@@ -257,9 +257,9 @@ pub fn Binding::pos(self : Binding) -> Position {
 ///|
 /// A single frame in a Starlark call stack: the function name and the source
 /// position of the call site within that function.
-pub struct CallFrame {
-  priv name : String
-  priv pos : Position
+struct CallFrame {
+  name : String
+  pos : Position
 }
 
 ///|
@@ -293,8 +293,8 @@ pub fn CallFrame::pos(self : CallFrame) -> Position {
 
 ///|
 /// An ordered snapshot of call frames, outermost first, innermost last.
-pub struct CallStack {
-  priv frames : Array[CallFrame]
+struct CallStack {
+  frames : Array[CallFrame]
 }
 
 ///|
@@ -366,10 +366,10 @@ pub fn CallStack::to_string(self : CallStack) -> String {
 ///|
 /// A runtime evaluation error carrying a message, a call-stack snapshot, and
 /// an optional inner cause for load-error chaining.
-pub struct EvalError {
-  priv msg : String
-  priv call_stack : CallStack
-  priv cause : EvalError?
+struct EvalError {
+  msg : String
+  call_stack : CallStack
+  cause : EvalError?
 }
 
 ///|

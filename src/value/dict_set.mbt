@@ -2,8 +2,8 @@
 /// An insertion-ordered mapping from Starlark hashable keys to values.
 /// Wraps `Hashtable[Value, Value]`; mutation is rejected when frozen or
 /// under active iteration.
-pub struct StarlarkDict {
-  priv ht : @hashtable.Hashtable[Value, Value]
+struct StarlarkDict {
+  ht : @hashtable.Hashtable[Value, Value]
 }
 
 ///|
@@ -243,8 +243,8 @@ pub fn StarlarkDict::popitem(
 /// An insertion-ordered set of Starlark hashable values.
 /// Wraps `Hashtable[Value, Value]` (values are `None`); mutation is rejected
 /// when frozen or under active iteration.
-pub struct StarlarkSet {
-  priv ht : @hashtable.Hashtable[Value, Value]
+struct StarlarkSet {
+  ht : @hashtable.Hashtable[Value, Value]
 }
 
 ///|

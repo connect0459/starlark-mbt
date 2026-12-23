@@ -137,34 +137,31 @@ pub(open) trait Unpacker {
 /// Vtable-based wrapper for embedding custom Starlark value types.
 /// Construct with `CustomValue::new`, then call `with_*` builder methods to add
 /// optional protocol support. Wrap in `Value::ExtVal(cv)` to produce a Value.
-pub struct CustomValue {
-  priv type_name_fn : () -> String
-  priv truth_fn : () -> Bool
-  priv repr_fn : () -> String
-  priv repr_depth_fn : ((Int32) -> Result[String, String])?
-  priv hash_fn : (() -> Result[UInt32, String])?
-  priv hash_depth_fn : ((Int32) -> Result[UInt32, String])?
-  priv equals_fn : ((Value, Int32) -> Result[Bool, String])?
-  priv get_attr_fn : ((String) -> Result[Value?, String])?
-  priv internal_get_attr_fn : ((String) -> Result[Value?, String])?
-  priv attr_names_fn : (() -> Array[String])?
-  priv set_field_fn : ((String, Value) -> Result[Unit, String])?
-  priv contains_fn : ((Value) -> Result[Bool, String])?
-  priv iterate_fn : (() -> Result[StarlarkIterator, String])?
-  priv length_fn : (() -> Int32)?
-  priv freeze_fn : (() -> Unit)?
-  priv binary_fn : ((String, Value, Bool) -> Result[Value, String]?)?
-  priv unary_fn : ((String) -> Result[Value, String]?)?
-  priv compare_fn : ((Value) -> Int32?)?
-  priv get_index_fn : ((Int32) -> Result[Value, String])?
-  priv set_index_fn : ((Int32, Value) -> Result[Unit, String])?
-  priv set_key_fn : ((Value, Value) -> Result[Unit, String])?
-  priv slice_fn : ((Int32, Int32, Int32) -> Result[Value, String])?
-  priv items_fn : (() -> Result[Array[(Value, Value)], String])?
-  priv call_fn : ((Array[Value], Array[(String, Value)]) -> Result[
-    Value,
-    String,
-  ])?
+struct CustomValue {
+  type_name_fn : () -> String
+  truth_fn : () -> Bool
+  repr_fn : () -> String
+  repr_depth_fn : ((Int32) -> Result[String, String])?
+  hash_fn : (() -> Result[UInt32, String])?
+  hash_depth_fn : ((Int32) -> Result[UInt32, String])?
+  equals_fn : ((Value, Int32) -> Result[Bool, String])?
+  get_attr_fn : ((String) -> Result[Value?, String])?
+  internal_get_attr_fn : ((String) -> Result[Value?, String])?
+  attr_names_fn : (() -> Array[String])?
+  set_field_fn : ((String, Value) -> Result[Unit, String])?
+  contains_fn : ((Value) -> Result[Bool, String])?
+  iterate_fn : (() -> Result[StarlarkIterator, String])?
+  length_fn : (() -> Int32)?
+  freeze_fn : (() -> Unit)?
+  binary_fn : ((String, Value, Bool) -> Result[Value, String]?)?
+  unary_fn : ((String) -> Result[Value, String]?)?
+  compare_fn : ((Value) -> Int32?)?
+  get_index_fn : ((Int32) -> Result[Value, String])?
+  set_index_fn : ((Int32, Value) -> Result[Unit, String])?
+  set_key_fn : ((Value, Value) -> Result[Unit, String])?
+  slice_fn : ((Int32, Int32, Int32) -> Result[Value, String])?
+  items_fn : (() -> Result[Array[(Value, Value)], String])?
+  call_fn : ((Array[Value], Array[(String, Value)]) -> Result[Value, String])?
 }
 
 ///|

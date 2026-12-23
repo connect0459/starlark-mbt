@@ -213,9 +213,9 @@ pub(all) enum Stmt {
 
 ///|
 /// A parsed Starlark source file: its filename and top-level statement list.
-pub struct File {
-  priv path : String
-  priv stmts : Array[Stmt]
+struct File {
+  path : String
+  stmts : Array[Stmt]
 }
 
 ///|
