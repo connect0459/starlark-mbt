@@ -27,6 +27,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-12-24
+
+### Changed
+
+- resolve `load` paths in the command-line interpreter and the REPL with `moonbitlang/core/path` in place of the deprecated `moonbitlang/x/path`; building the command needs a toolchain that provides `moonbitlang/core/path` (#455)
+
+### Miscellaneous
+
+- **chore**: bump `moonbitlang/x` from 0.5.9 to 0.5.10, which raises the minimum version consumers resolve for this dependency (#455)
+- **refactor**: declare the types that hide all their fields as abstract types, which clears a warning that the current toolchain reports when the module is built directly and that fails `moon check --deny-warn`; they expose the type name only, as before (#453)
+- **docs**: allow docstrings on public APIs, simplify the Git conventions in the agent instructions, and update the `moonbitlang/skills` pin (#449, #450)
+- **ci**: bump `softprops/action-gh-release` from 3.0.4 to 3.0.5 and `hustcer/setup-moonbit` from 1.26 to 1.27, and fail the CI gate on any result other than success or skipped (#451, #452, #454)
+- **note**: the sources are written for the current toolchain (`moon` 0.1.20261218), which CI installs as `latest`; older toolchains are not covered and may fail to build them
+
 ## [0.5.5] - 2026-12-01
 
 ### Fixed
@@ -545,7 +559,8 @@ Entry functions: `exec_file`, `eval_expr`, `eval_expr_with_opts`, `eval_parsed_e
 
 ---
 
-[Unreleased]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.5...HEAD>
+[Unreleased]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.6...HEAD>
+[0.5.6]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.5...v0.5.6>
 [0.5.5]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.4...v0.5.5>
 [0.5.4]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.3...v0.5.4>
 [0.5.3]: <https://github.com/connect0459/starlark-mbt/compare/v0.5.2...v0.5.3>
