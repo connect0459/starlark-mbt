@@ -1,6 +1,6 @@
 name = "connect0459/starlark"
 
-version = "0.5.5"
+version = "0.5.6"
 
 readme = "README.mbt.md"
 
