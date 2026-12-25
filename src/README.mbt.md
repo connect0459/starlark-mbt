@@ -31,10 +31,11 @@ moon add connect0459/starlark
 Then declare the packages you need in your `moon.pkg` (add extension packages as needed):
 
 ```mbt nocheck
+///|
 import {
-  "connect0459/starlark",               // exec, eval — quick-start helpers with default thread and options
-  "connect0459/starlark/eval",          // exec_file, eval_expr, call, parse_file, Thread, Module, Options, …
-  "connect0459/starlark/value",         // Value, StringDict, StarlarkDict, value helpers (equal, len_of, …)
+  "connect0459/starlark", // exec, eval — quick-start helpers with default thread and options
+  "connect0459/starlark/eval", // exec_file, eval_expr, call, parse_file, Thread, Module, Options, …
+  "connect0459/starlark/value", // Value, StringDict, StarlarkDict, value helpers (equal, len_of, …)
   // "connect0459/starlark/errors",     // EvalError, Position, CallStack, …
   // "connect0459/starlark/syntax",     // File, Expr (parse_file / parse_expr)
   // "connect0459/starlark/unpack",     // unpack_args* for host-defined built-ins

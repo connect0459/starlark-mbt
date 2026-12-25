@@ -2,7 +2,7 @@ name = "connect0459/starlark"
 
 version = "0.5.6"
 
-readme = "README.mbt.md"
+readme = "README.md"
 
 repository = "https://github.com/connect0459/starlark-mbt"
 
