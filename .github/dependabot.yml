@@ -18,6 +18,10 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      security-actions:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
     commit-message:
       prefix: "ci"
       include: "scope"
