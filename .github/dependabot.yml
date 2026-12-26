@@ -5,8 +5,7 @@ updates:
       - "/"
       - "/.github/actions/setup-moonbit"
     schedule:
-      interval: "weekly"
-      day: "saturday"
+      interval: "monthly"
       time: "09:00"
       timezone: "Asia/Tokyo"
     cooldown:
@@ -16,6 +15,13 @@ updates:
       actions:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      security-actions:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
     commit-message:
       prefix: "ci"
       include: "scope"
@@ -23,8 +29,7 @@ updates:
   - package-ecosystem: "pre-commit"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "saturday"
+      interval: "monthly"
       time: "09:00"
       timezone: "Asia/Tokyo"
     cooldown:
@@ -34,6 +39,9 @@ updates:
       pre-commit-hooks:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
     commit-message:
       prefix: "chore"
       include: "scope"
