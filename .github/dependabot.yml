@@ -5,8 +5,7 @@ updates:
       - "/"
       - "/.github/actions/setup-moonbit"
     schedule:
-      interval: "weekly"
-      day: "saturday"
+      interval: "monthly"
       time: "09:00"
       timezone: "Asia/Tokyo"
     cooldown:
@@ -23,8 +22,7 @@ updates:
   - package-ecosystem: "pre-commit"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "saturday"
+      interval: "monthly"
       time: "09:00"
       timezone: "Asia/Tokyo"
     cooldown:
